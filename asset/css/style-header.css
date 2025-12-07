@@ -1,0 +1,67 @@
+/* Styling Container Profil agar bisa diklik */
+.profile {
+    position: relative; /* Penting agar dropdown muncul relatif terhadap induknya */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.profile:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Efek hover sedikit */
+}
+
+/* Styling Menu Dropdown */
+.dropdown-menu {
+    display: none; /* Sembunyi secara default */
+    position: absolute;
+    top: 100%; /* Muncul tepat di bawah induk */
+    right: 0;  /* Rata kanan */
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Bayangan agar terlihat melayang */
+    border-radius: 8px;
+    padding: 8px 0;
+    z-index: 1000; /* Pastikan di atas elemen lain */
+    margin-top: 10px;
+    border: 1px solid #eee;
+}
+
+/* Panah kecil di atas dropdown (Opsional / Pemanis) */
+.dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: 20px;
+    width: 12px;
+    height: 12px;
+    background-color: white;
+    transform: rotate(45deg);
+    border-top: 1px solid #eee;
+    border-left: 1px solid #eee;
+}
+
+/* Styling Link di dalam Dropdown */
+.dropdown-item {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+    color: #dc3545; /* Merah saat hover logout */
+}
+
+/* Class untuk memunculkan menu via JS */
+.dropdown-menu.show {
+    display: block;
+}

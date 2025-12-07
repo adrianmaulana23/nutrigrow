@@ -1,0 +1,343 @@
+/* RESET DAN FONT */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+.app-container {
+    padding: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    min-height: 100vh;
+}
+
+/* TOP HEADER */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #1a1a1a;
+    color: white;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.top-header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.top-header nav ul li {
+    margin-left: 25px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.top-header nav ul li a {
+    text-decoration: none;
+    color: white;
+    transition: 0.2s;
+    padding: 5px 8px;
+    border-radius: 4px;
+}
+
+.top-header nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+}
+
+.top-header nav ul li.active a {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.profile {
+    font-size: 0.9rem;
+}
+
+/* MAIN CONTENT */
+.content-wrapper {
+    padding: 20px 30px;
+}
+
+/* BANNER JUDUL */
+.page-banner {
+    padding: 30px;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #4c3d8a, #008080); /* Gradien sesuai gambar */
+    color: white;
+    border-radius: 8px;
+}
+
+.page-banner h2 {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.page-banner p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* FILTER AREA */
+.filter-area {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.filter-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.filter-desc {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.filter-controls input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.select-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.select-group label {
+    font-size: 0.75rem;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.select-group select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-width: 150px;
+}
+
+/* TOMBOL FILTER & EXPORT */
+.btn-filter-secondary {
+    background: none;
+    border: 1px solid #ccc;
+    color: #666;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-export {
+    background-color: #4c3d8a;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* DATA VIEW & TABEL */
+.data-info {
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+/* PENTING: CONTAINER UNTUK SCROLL HORIZONTAL */
+.table-container {
+    overflow-x: auto; /* Memicu scroll horizontal jika konten melebihi lebar */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    /* Lebar minimum agar scroll diaktifkan jika lebar browser lebih kecil */
+    min-width: 1000px; 
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+    /* Penting: mencegah teks di dalam sel terpotong/wrapping */
+    white-space: nowrap; 
+}
+
+th {
+    background-color: #f7f7f7;
+    font-weight: 600;
+    color: #333;
+    border-top: 1px solid #eee;
+}
+
+/* GAYA KHUSUS UNTUK HALAMAN UNGGAH BUKTI */
+/* Tombol Bukti Telah Diunggah (Warna ungu dari desain) */
+.btn-bukti-sudah {
+    background-color: #4c3d8a; /* Ungu gelap */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: default; /* Tidak bisa diklik lagi */
+    font-size: 0.85rem;
+}
+
+/* Tombol Unggah Bukti (Warna abu-abu gelap dari desain) */
+.btn-bukti-belum {
+    background-color: #7f8c8d; /* Abu-abu gelap */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background-color 0.3s;
+}
+
+.btn-bukti-belum:hover {
+    background-color: #95a5a6;
+}
+
+/* Style untuk ikon sorting pada header tabel */
+.sort-icon {
+    font-weight: 700;
+    margin-left: 5px;
+    font-size: 0.8rem;
+}
+
+/* --- 1. GAYA DASAR MODAL (POP-UP) --- */
+
+/* Menggabungkan properti dari kedua set kode untuk elemen .modal */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000; /* Dibuat lebih tinggi (1000) agar pasti di atas elemen lain */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5); /* Background transparan gelap */
+}
+
+/* GAYA DASAR KONTEN MODAL (Untuk modal kecil/default, seperti Detail) */
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 25px; /* Menggunakan padding yang lebih detail dari jawaban sebelumnya */
+    width: 80%;
+    max-width: 600px; /* Ukuran default untuk modal kecil */
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Tombol Tutup (Menggunakan .close-btn yang sudah ada di HTML) */
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    right: 25px; /* Sesuaikan posisi agar rapi */
+    top: 15px;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: black;
+}
+
+/* TOMBOL UPLOAD BUKTI DISTRIBUSI */
+.btn-bukti-sudah {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: default;
+}
+.btn-bukti-belum {
+    background-color: white;
+    color: #28a745;
+    border: 1px solid #28a745;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-bukti-belum:hover {
+    background-color: #28a745;
+    color: white;
+}
+
+/* TOMBOL LIHAT DAN HAPUS - tidak bekerja */
+.btn-lihat-foto,
+.btn-hapus-bukti {
+    display: inline-flex;       
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;      
+    border: none;               
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: white;               
+    height: 32px;               
+}
+
+/* Warna Khusus Tombol Lihat (Biru) */
+.btn-lihat-foto {
+    background-color: #17a2b8;
+    margin-right: 5px;
+}
+
+.btn-lihat-foto:hover { 
+    background-color: #138496; 
+}
+
+/* Warna Khusus Tombol Hapus (Merah) */
+.btn-hapus-bukti {
+    background-color: #dc3545;
+}
+
+.btn-hapus-bukti:hover { 
+    background-color: #c82333; 
+}
+

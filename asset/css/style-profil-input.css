@@ -1,0 +1,40 @@
+/* Gaya input saat terkunci (Readonly) */
+input[readonly] {
+    background-color: #f9f9f9; /* Abu-abu muda */
+    border: 1px solid transparent; /* Hilangkan border agar terlihat seperti teks biasa */
+    color: #555;
+    cursor: default;
+}
+
+/* Gaya input saat mode EDIT (Aktif) */
+input.editable:not([readonly]) {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    color: #000;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+/* Tombol Simpan Besar */
+.btn-save-big {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-save-big:hover { background-color: #218838; }
+
+/* Tombol Batal */
+.btn-cancel {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.btn-cancel:hover { background-color: #5a6268; }

@@ -1,0 +1,206 @@
+:root {
+    --primary-color: #4c3d8a; /* Ungu NutriGrow */
+    --secondary-color: #008080; /* Hijau Tosca */
+    --text-color: #333;
+    --gray-color: #ccc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* FORM CARD */
+.form {
+    background-color: white;
+    width: 600px; /* Lebar form */
+    max-width: 100%;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+}
+
+.text-center {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+/* PROGRESS BAR STYLE */
+.progressbar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    counter-reset: step;
+    margin-bottom: 40px;
+}
+
+.progressbar::before, .progress {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 4px;
+    width: 100%;
+    background-color: #e0e0e0;
+    z-index: 0;
+}
+
+.progress {
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: 0.3s;
+}
+
+.progress-step {
+    width: 35px;
+    height: 35px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1; /* Di atas garis */
+    position: relative;
+}
+
+.progress-step::before {
+    counter-increment: step;
+    content: counter(step);
+    font-weight: 600;
+    color: #666;
+}
+
+.progress-step::after {
+    content: attr(data-title);
+    position: absolute;
+    top: 45px;
+    font-size: 0.75rem;
+    color: #666;
+    text-align: center;
+    width: 80px; /* Lebar teks di bawah bulatan */
+}
+
+/* Step Aktif (Warna Ungu) */
+.progress-step-active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.progress-step-active::before {
+    color: white;
+}
+
+.progress-step-active::after {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* FORM STEPS & INPUTS */
+.form-step {
+    display: none; /* Sembunyikan semua step secara default */
+    transform-origin: top;
+    animation: animate 0.5s;
+}
+
+.form-step-activate {
+    display: block; /* Tampilkan step yang aktif */
+}
+
+@keyframes animate {
+    from { transform: scale(1, 0); opacity: 0; }
+    to { transform: scale(1, 1); opacity: 1; }
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(76, 61, 138, 0.1);
+}
+
+/* BUTTONS */
+.btns-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+    display: inline-block;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-next, .btn-submit {
+    background-color: var(--primary-color);
+    color: white;
+    flex: 1; /* Agar tombol memenuhi ruang */
+}
+
+.btn-next:hover, .btn-submit:hover {
+    background-color: #3b2e6b;
+}
+
+.btn-prev {
+    background-color: #f0f2f5;
+    color: #666;
+    border: 1px solid #ddd;
+    flex: 1;
+}
+
+.btn-prev:hover {
+    background-color: #e2e6ea;
+    color: #333;
+}
+
+/* Helper Class */
+.ml-auto {
+    margin-left: auto;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .form { padding: 20px; width: 100%; }
+    .progress-step::after { display: none; } /* Sembunyikan teks step di HP */
+}

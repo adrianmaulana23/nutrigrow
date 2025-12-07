@@ -1,0 +1,283 @@
+/* RESET DAN FONT */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+.app-container {
+    padding: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    min-height: 100vh;
+}
+
+/* TOP HEADER */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #1a1a1a;
+    color: white;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.top-header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.top-header nav ul li {
+    margin-left: 25px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.top-header nav ul li a {
+    text-decoration: none;
+    color: white;
+    transition: 0.2s;
+    padding: 5px 8px;
+    border-radius: 4px;
+}
+
+.top-header nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+}
+
+.top-header nav ul li.active a {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.profile {
+    font-size: 0.9rem;
+}
+
+/* MAIN CONTENT */
+.content-wrapper {
+    padding: 20px 30px;
+}
+
+/* BANNER JUDUL */
+.page-banner {
+    padding: 30px;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #4c3d8a, #008080); /* Gradien sesuai gambar */
+    color: white;
+    border-radius: 8px;
+}
+
+.page-banner h2 {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.page-banner p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* --- GAYA KHUSUS UNTUK HALAMAN PROFIL --- */
+
+.profile-banner {
+    /* Gunakan gradien yang sudah ada dari halaman Perencanaan Distribusi */
+    background: linear-gradient(to right, #191970, #006400); 
+}
+
+/* BLOK RINGKASAN PROFIL ATAS */
+.profile-summary-block {
+    display: flex;
+    padding: 30px;
+    margin-bottom: 25px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.summary-left {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    background-color: #e74c3c; /* Merah untuk latar belakang truk */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 20px;
+    position: relative;
+    box-shadow: 0 0 0 5px #f4f4f4; /* Lingkaran abu-abu muda di sekitar avatar */
+}
+
+.profile-avatar .fa-truck-moving {
+    font-size: 3rem;
+    color: #f1c40f; /* Warna kuning untuk truk */
+}
+
+.status-badge {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: #2ecc71; /* Hijau untuk status Aktif */
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.summary-details h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.supplier-role {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.summary-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-supplier-profile, .btn-supplier-action {
+    background-color: #4c3d8a; /* Ungu gelap */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-supplier-action {
+    background-color: #fff;
+    color: #4c3d8a;
+    border: 1px solid #4c3d8a;
+}
+
+/* BLOK INFORMASI (UMUM) */
+.info-block {
+    background-color: white;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.info-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.btn-edit-block {
+    background-color: #4c3d8a;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* FORM/INPUT LAYOUT */
+.two-column-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dua kolom sama lebar */
+    gap: 15px 30px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9; /* Warna abu-abu muda di input */
+    box-sizing: border-box;
+}
+
+/* --- 3. STATISTIK SUPPLIER --- */
+.supplier-stats {
+    padding: 20px;
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.supplier-stats h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 0 10px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #4c3d8a; 
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* STATISTIK BAWAH PROFIL (Menggunakan gaya supplier-stats yang sudah ada) */
+.profile-stats-bottom {
+    margin-top: 25px;
+}
+

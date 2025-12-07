@@ -1,0 +1,254 @@
+/* Import Font */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* Reset & Body */
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f0f2f5; /* Latar belakang abu-abu muda */
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #ffffff;
+  padding: 12px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.navbar-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d3748;
+}
+.navbar-brand span {
+  background-color: #3182ce; /* Logo 'N' biru */
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+.navbar-menu {
+  font-size: 24px; /* Icon burger menu */
+  color: #718096;
+  cursor: pointer;
+}
+
+/* Kontainer Utama */
+.container {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 24px;
+}
+
+/* Kartu Pendaftaran */
+.register-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* Agar header-nya pas */
+}
+
+/* Header Kartu */
+.form-header {
+  background: linear-gradient(90deg, #10b981, #6366f1); /* Gradien hijau-ungu */
+  padding: 24px;
+  color: #ffffff;
+}
+.form-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+.form-header p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+/* Konten Form (Padding) */
+.form-content {
+  padding: 32px;
+}
+
+/* Stepper / Indikator Langkah */
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  list-style: none;
+  padding: 0;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  color: #757575;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+.step-label {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #757575;
+  font-weight: 500;
+}
+/* Garis konektor antar step */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 16px; /* Posisi di tengah bulatan */
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background-color: #e0e0e0;
+  z-index: 1;
+}
+/* Status Aktif */
+.step.active .step-number {
+  background-color: #6366f1; /* Warna ungu primer */
+  color: #ffffff;
+}
+.step.active .step-label {
+  color: #6366f1;
+}
+/* Status Selesai */
+.step.completed .step-number {
+  background-color: #10b981; /* Warna hijau */
+  color: #ffffff;
+}
+
+/* Konten Form per Langkah (Akan di show/hide via JS) */
+.form-step {
+  display: none; /* Sembunyikan semua by default */
+}
+.form-step.active {
+  display: block; /* Tampilkan yang aktif */
+}
+.form-step h2 {
+  font-size: 20px;
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+/* Grup Form (Label + Input) */
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.form-group label span {
+  color: #e53e3e; /* Tanda bintang merah */
+}
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control:focus {
+  outline: none;
+  border-color: #6366f1;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+/* Style untuk dropdown */
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%208l5%205%205-5%22%20stroke%3D%22%236B7280%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+/* Style untuk file input */
+input[type="file"].form-control {
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+/* Tombol Navigasi Form */
+.form-buttons {
+  display: flex;
+  justify-content: flex-end; /* Tombol di kanan */
+  margin-top: 32px;
+}
+.btn {
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: #4a5568;
+  margin-right: 12px;
+}
+.btn-secondary:hover {
+  background-color: #cbd5e0;
+}
+.btn-primary {
+  background-color: #6366f1; /* Ungu */
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background-color: #4f46e5;
+}
+
+/* Halaman Sukses */
+.success-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 48px;
+  text-align: center;
+}
+.success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #10b981;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 24px;
+  font-size: 32px;
+}
+.success-card h2 {
+  font-size: 22px;
+  color: #333;
+  margin-bottom: 12px;
+}
+.success-card p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 32px;
+}
